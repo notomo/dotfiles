@@ -2,8 +2,7 @@
 exec_auto_install = false
 lockfile = true
 minimum_release_age = "14d"
-# TODO: remove after 2026-11-24 (node v26.13.1 security release)
-minimum_release_age_excludes = ["node"]
+minimum_release_age_excludes = []
 
 [tools]
 go = "1.26"
