@@ -1,4 +1,5 @@
 export EDITOR=nvim
+export CLAUDE_CODE_TMPDIR="${HOME}/.cache/claude/tmp"
 
 if [ -z "${DOTFILES}" ]; then
     export DOTFILES="${HOME}/dotfiles"
