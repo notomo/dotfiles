@@ -1,32 +1,11 @@
 {
+  "cleanupPeriodDays": 9999,
+  "env": {
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+  },
   "permissions": {
-    "allow": [
-      "Bash(git commit:*)",
-      "Bash(git status:*)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)",
-      "Bash(git add:*)",
-      "Bash(git ls-tree:*)",
-      "Bash(ls:*)",
-      "Bash(cat:*)",
-      "Bash(mkdir:*)",
-      "Bash(mv:*)",
-      "Bash(grep:*)",
-      "Bash(find:*)",
-      "Bash(wc:*)",
-      "Bash(rg:*)",
-      "Bash(pwd)",
-      "Bash(npm run:*)",
-      "Bash(npm test:*)",
-      "Bash(npm run:*)",
-      "Edit(*)",
-      "List(*)",
-      "LS",
-      "WebFetch(domain:docs.github.com)",
-      "WebSearch"
-    ],
+    "allow": [],
     "deny": [],
-    "ask": [],
-    "defaultMode": "acceptEdits"
+    "ask": []
   }
 }
