@@ -712,6 +712,11 @@ runtime.after.ftplugin["moonbit.lua"] = function()
   end, { buf = 0 })
 end
 
+runtime.after.ftplugin["moonbit_mbtp.lua"] = function()
+  vim.bo.commentstring = "//%s"
+  require("notomo.lib.treesitter").setup()
+end
+
 runtime.after.ftplugin["moonbitpkg.lua"] = function()
   vim.bo.commentstring = "//%s"
   require("cmdhndlr").use({

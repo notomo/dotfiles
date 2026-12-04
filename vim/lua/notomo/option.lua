@@ -142,6 +142,7 @@ vim.filetype.add({
     mdx = "mdx",
     mbt = "moonbit",
     mbtx = "moonbit",
+    mbtp = "moonbit_mbtp",
     gs = "javascript",
     sql = function(path)
       if path:find("/dbt/") then

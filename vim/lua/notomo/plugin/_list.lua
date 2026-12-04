@@ -289,9 +289,17 @@ local nvim_treesitter = mypack.add("notomo/nvim-treesitter", {
         callback = function()
           require("nvim-treesitter.parsers").moonbit = {
             install_info = {
-              revision = "ebdb3f38d46309a3a7f81c2af357da05ec8a4470",
+              revision = "dd8c9ebab659cf5cd039342704e42aca88b2b34a",
               url = "https://github.com/moonbitlang/tree-sitter-moonbit",
               queries = "queries",
+            },
+          }
+          require("nvim-treesitter.parsers").moonbit_mbtp = {
+            install_info = {
+              revision = "dd8c9ebab659cf5cd039342704e42aca88b2b34a",
+              url = "https://github.com/moonbitlang/tree-sitter-moonbit",
+              location = "grammars/mbtp",
+              queries = "grammars/mbtp/queries",
             },
           }
         end,
