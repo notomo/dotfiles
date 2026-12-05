@@ -7,6 +7,13 @@ require("curstr").setup({
         end,
       },
     },
+    url = {
+      opts = {
+        open = function(url)
+          require("notomo.lib.browser").open(url)
+        end,
+      },
+    },
   },
   source_aliases = {
     swagger = {
@@ -18,7 +25,9 @@ require("curstr").setup({
       },
       filetypes = { "yaml" },
     },
-    openable = { names = { "vim/function", "lua", "no_modified_file", "file", "directory", "swagger", "vim/runtime" } },
+    openable = {
+      names = { "url", "vim/function", "lua", "no_modified_file", "file", "directory", "swagger", "vim/runtime" },
+    },
     no_modified_file = {
       names = { "file/path" },
       opts = {
