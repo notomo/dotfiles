@@ -64,7 +64,9 @@ vim.keymap.set({ "n", "x" }, "c", [["_c]])
 
 vim.keymap.set({ "n", "x" }, "<Space>.", [[@:]])
 vim.keymap.set("n", "<Leader>r", [[<C-r>]])
-vim.keymap.set("n", "<Leader>x", [[<Cmd>lua require("notomo.lib.edit").exchange()<CR>]], { silent = true })
+vim.keymap.set("n", "<Leader>x", function()
+  require("notomo.lib.edit").exchange()
+end, { silent = true })
 vim.keymap.set({ "n", "x" }, "[edit]r", [[r]])
 vim.keymap.set({ "n", "x" }, "[edit]h", [[gU]])
 vim.keymap.set({ "n", "x" }, "[edit]l", [[gu]])
@@ -103,7 +105,9 @@ vim.keymap.set("n", "[file]rl", function()
 
   vim.api.nvim_exec_autocmds("User", { pattern = "NotomoReloaded", modeline = false })
 end)
-vim.keymap.set("n", "[file]R", [[<Cmd>lua require("notomo.lib.edit").rotate_file()<CR>]])
+vim.keymap.set("n", "[file]R", function()
+  require("notomo.lib.edit").rotate_file()
+end)
 
 vim.keymap.set("n", "[buf]a", [[<C-^>]])
 
@@ -257,7 +261,9 @@ vim.keymap.set("i", "<3-MiddleMouse>", [[<Nop>]])
 vim.keymap.set({ "n", "v", "o" }, "<4-MiddleMouse>", [[<Nop>]])
 vim.keymap.set("i", "<4-MiddleMouse>", [[<Nop>]])
 vim.keymap.set("n", "q", [[<Nop>]])
-vim.keymap.set("n", "[edit]w", [[<Cmd>lua require("notomo.lib.diary").open()<CR>]])
+vim.keymap.set("n", "[edit]w", function()
+  require("notomo.lib.diary").open()
+end)
 
 local function substitute(cmd, is_visual)
   return function()
@@ -292,18 +298,12 @@ vim.keymap.set("n", "[substitute]di", substitute([[:g/{cursor}/d]], false), { ex
 vim.keymap.set("x", "[substitute]di", substitute([[:g/{cursor}/d]], false), { expr = true })
 vim.keymap.set("n", "[substitute]do", substitute([[:%s/\v(.{-}({cursor}).*|^.*\n)/\2/g]], false), { expr = true })
 
-vim.keymap.set(
-  "n",
-  "[yank]d",
-  [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.strftime('%Y-%m-%d'))<CR>]],
-  { silent = true }
-)
-vim.keymap.set(
-  "n",
-  "[yank]D",
-  [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.strftime('%Y-%m-%d %T'))<CR>]],
-  { silent = true }
-)
+vim.keymap.set("n", "[yank]d", function()
+  require("notomo.lib.edit").yank(vim.fn.strftime("%Y-%m-%d"))
+end, { silent = true })
+vim.keymap.set("n", "[yank]D", function()
+  require("notomo.lib.edit").yank(vim.fn.strftime("%Y-%m-%d %T"))
+end, { silent = true })
 vim.keymap.set("n", "[yank]n", function()
   local path = vim.fn.expand("%")
   if vim.bo.filetype == "kivi-file" then
@@ -337,11 +337,9 @@ vim.keymap.set("n", "[yank]g", function()
   local relative_path = vim.fs.relpath(git_root, path)
   require("notomo.lib.edit").yank(relative_path)
 end)
-vim.keymap.set(
-  "x",
-  "[yank]T",
-  [[<Cmd>lua require("notomo.lib.edit").yank(require("notomo.lib.treesitter.node").expr())<CR>]]
-)
+vim.keymap.set("x", "[yank]T", function()
+  require("notomo.lib.edit").yank(require("notomo.lib.treesitter.node").expr())
+end)
 vim.keymap.set("n", "[yank]P", function()
   local path = vim.fs.normalize(vim.fn.expand("%:p"))
   if vim.bo.filetype == "kivi-file" then
@@ -349,17 +347,24 @@ vim.keymap.set("n", "[yank]P", function()
   end
   require("notomo.lib.edit").yank(path)
 end)
-vim.keymap.set("n", "[yank];", [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.getreg(":"))<CR>]], { silent = true })
-vim.keymap.set("n", "[yank]/", [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.getreg("/"))<CR>]], { silent = true })
-vim.keymap.set("n", "[yank]i", [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.getreg("."))<CR>]], { silent = true })
-vim.keymap.set(
-  "n",
-  "[yank]b",
-  [[<Cmd>lua require("notomo.lib.edit").yank(require("notomo.lib.git.branch").current())<CR>]],
-  { silent = true }
-)
-vim.keymap.set("n", "[yank]l", [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.line('.'))<CR>]], { silent = true })
-vim.keymap.set("n", "[yank]c", [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.col('.'))<CR>]], { silent = true })
+vim.keymap.set("n", "[yank];", function()
+  require("notomo.lib.edit").yank(vim.fn.getreg(":"))
+end, { silent = true })
+vim.keymap.set("n", "[yank]/", function()
+  require("notomo.lib.edit").yank(vim.fn.getreg("/"))
+end, { silent = true })
+vim.keymap.set("n", "[yank]i", function()
+  require("notomo.lib.edit").yank(vim.fn.getreg("."))
+end, { silent = true })
+vim.keymap.set("n", "[yank]b", function()
+  require("notomo.lib.edit").yank(require("notomo.lib.git.branch").current())
+end, { silent = true })
+vim.keymap.set("n", "[yank]l", function()
+  require("notomo.lib.edit").yank(vim.fn.line("."))
+end, { silent = true })
+vim.keymap.set("n", "[yank]c", function()
+  require("notomo.lib.edit").yank(vim.fn.col("."))
+end, { silent = true })
 vim.keymap.set("n", "[yank]w", function()
   require("notomo.lib.edit").yank(vim.fs.basename(vim.fn.getcwd()))
 end, { silent = true })
@@ -562,10 +567,18 @@ vim.keymap.set("n", "[exec]n", function()
   vim.lsp.buf.clear_references()
 end)
 vim.keymap.set("n", "[exec]l", [[':' .. getline('.') .. '<CR>']], { expr = true })
-vim.keymap.set("n", "[exec]q", [[<Cmd>lua require("notomo.lib.edit").jq()<CR>]])
-vim.keymap.set("n", "[exec]N", [[<Cmd>lua require("notomo.lib.edit").note()<CR>]])
-vim.keymap.set("n", "[exec]O", [[<Cmd>lua require("notomo.lib.github").view_repo()<CR>]])
-vim.keymap.set("n", "[exec]P", [[<Cmd>lua require("notomo.lib.github").view_pr()<CR>]])
+vim.keymap.set("n", "[exec]q", function()
+  require("notomo.lib.edit").jq()
+end)
+vim.keymap.set("n", "[exec]N", function()
+  require("notomo.lib.edit").note()
+end)
+vim.keymap.set("n", "[exec]O", function()
+  require("notomo.lib.github").view_repo()
+end)
+vim.keymap.set("n", "[exec]P", function()
+  require("notomo.lib.github").view_pr()
+end)
 vim.keymap.set("n", "[exec]cm", function()
   vim.cmd.messages()
   vim.schedule(function()
@@ -706,25 +719,23 @@ vim.keymap.set("n", "[term]g", function()
   vim.cmd.tabedit()
   vim.fn.jobstart(vim.o.shell, { cwd = git_root, term = true })
 end, { silent = true })
-vim.keymap.set(
-  "n",
-  "[yank]ud",
-  [[<Cmd>lua require("notomo.lib.edit").yank(require("misclib.url").decode(vim.fn.expand('<cWORD>')))<CR>]],
-  { silent = true }
-)
-vim.keymap.set(
-  "n",
-  "[yank]ue",
-  [[<Cmd>lua require("notomo.lib.edit").yank(require("misclib.url").encode(vim.fn.expand('<cWORD>')))<CR>]],
-  { silent = true }
-)
-vim.keymap.set(
-  "n",
-  "[yank]M",
-  [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.trim(vim.fn.system('mongosh --norc --nodb --quiet --eval "(new ObjectId()).toString()"')))<CR>]]
-)
-vim.keymap.set("n", "[term]S", [[<Cmd>lua require("notomo.plugin.termdebug").start()<CR>]])
-vim.keymap.set("n", "[term]q", [[<Cmd>lua require("notomo.plugin.termdebug").quit()<CR>]])
+vim.keymap.set("n", "[yank]ud", function()
+  require("notomo.lib.edit").yank(require("misclib.url").decode(vim.fn.expand("<cWORD>")))
+end, { silent = true })
+vim.keymap.set("n", "[yank]ue", function()
+  require("notomo.lib.edit").yank(require("misclib.url").encode(vim.fn.expand("<cWORD>")))
+end, { silent = true })
+vim.keymap.set("n", "[yank]M", function()
+  require("notomo.lib.edit").yank(
+    vim.fn.trim(vim.fn.system('mongosh --norc --nodb --quiet --eval "(new ObjectId()).toString()"'))
+  )
+end)
+vim.keymap.set("n", "[term]S", function()
+  require("notomo.plugin.termdebug").start()
+end)
+vim.keymap.set("n", "[term]q", function()
+  require("notomo.plugin.termdebug").quit()
+end)
 
 vim.keymap.set("n", "[git]H", function()
   return require("notomo.lib.git.repository").pull({ "--autostash" })

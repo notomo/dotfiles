@@ -61,12 +61,9 @@ runtime.after.ftplugin["go.lua"] = function()
   vim.bo.expandtab = false
   require("notomo.lsp").setup({ symbol_source = "cmd/ctags" })
 
-  vim.keymap.set(
-    "n",
-    "[yank]I",
-    [[<Cmd>lua require("notomo.lib.edit").yank(vim.fn.trim(vim.fn.system('go list -f "{{.ImportPath}}" ./')))<CR>]],
-    { buf = 0 }
-  )
+  vim.keymap.set("n", "[yank]I", function()
+    require("notomo.lib.edit").yank(vim.fn.trim(vim.fn.system('go list -f "{{.ImportPath}}" ./')))
+  end, { buf = 0 })
 
   local test_pattern = [[\v^(func Test|\s*t\.Run)]]
   vim.keymap.set("n", "sgn", function()
@@ -473,7 +470,9 @@ runtime.after.ftplugin["typescript.lua"] = function()
   vim.bo.expandtab = true
   require("notomo.lsp").setup()
 
-  vim.keymap.set("n", "[exec]bL", [[<Cmd>lua require("cmdhndlr").build({name = 'typescript/tsc'})<CR>]], { buf = 0 })
+  vim.keymap.set("n", "[exec]bL", function()
+    require("cmdhndlr").build({ name = "typescript/tsc" })
+  end, { buf = 0 })
 
   require("notomo.lib.treesitter").setup()
 

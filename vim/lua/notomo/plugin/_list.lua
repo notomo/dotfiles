@@ -199,9 +199,13 @@ mypack.add("notomo/gesture.nvim", {
   load_on = { modules = { "gesture" } },
   hooks = {
     post_add = function()
-      vim.keymap.set("n", "<LeftDrag>", [[<Cmd>lua require("gesture").draw()<CR>]], { silent = true })
+      vim.keymap.set("n", "<LeftDrag>", function()
+        require("gesture").draw()
+      end, { silent = true })
       vim.keymap.set("i", "<LeftDrag>", [[<ESC><Cmd>lua require("gesture").draw()<CR>]], { silent = true })
-      vim.keymap.set("n", "<LeftRelease>", [[<Cmd>lua require("gesture").finish()<CR>]], { silent = true })
+      vim.keymap.set("n", "<LeftRelease>", function()
+        require("gesture").finish()
+      end, { silent = true })
     end,
     post_load = require_fn("notomo.plugin.gesture"),
   },
@@ -219,7 +223,9 @@ mypack.add("notomo/kivi.nvim", {
   load_on = { modules = { "kivi" } },
   hooks = {
     post_add = function()
-      vim.keymap.set("n", "[exec]f", [[<Cmd>lua require("kivi").open({layout = {type = "vertical"}})<CR>]])
+      vim.keymap.set("n", "[exec]f", function()
+        require("kivi").open({ layout = { type = "vertical" } })
+      end)
     end,
     pre_load = require_fn("notomo.plugin.kivi"),
   },

@@ -1,27 +1,15 @@
-vim.keymap.set(
-  "n",
-  "[keyword]fo",
-  [[<Cmd>lua require("curstr").execute("openable", {action = "open"})<CR>]],
-  { silent = true }
-)
-vim.keymap.set(
-  "n",
-  "[keyword]ft",
-  [[<Cmd>lua require("curstr").execute("openable", {action = "tab_open"})<CR>]],
-  { silent = true }
-)
-vim.keymap.set(
-  "n",
-  "[keyword]fv",
-  [[<Cmd>lua require("curstr").execute("openable", {action = "vertical_open"})<CR>]],
-  { silent = true }
-)
-vim.keymap.set(
-  "n",
-  "[keyword]fh",
-  [[<Cmd>lua require("curstr").execute("openable", {action = "horizontal_open"})<CR>]],
-  { silent = true }
-)
+vim.keymap.set("n", "[keyword]fo", function()
+  require("curstr").execute("openable", { action = "open" })
+end, { silent = true })
+vim.keymap.set("n", "[keyword]ft", function()
+  require("curstr").execute("openable", { action = "tab_open" })
+end, { silent = true })
+vim.keymap.set("n", "[keyword]fv", function()
+  require("curstr").execute("openable", { action = "vertical_open" })
+end, { silent = true })
+vim.keymap.set("n", "[keyword]fh", function()
+  require("curstr").execute("openable", { action = "horizontal_open" })
+end, { silent = true })
 vim.keymap.set("n", "[edit]s", function()
   local cmd = require("curstr").operator("togglable") .. "$"
   vim.cmd.normal({ args = { cmd }, bang = true })

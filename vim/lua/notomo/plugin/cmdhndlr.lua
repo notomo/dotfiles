@@ -1,5 +1,9 @@
-vim.keymap.set("n", "<Leader>Q", [[<Cmd>lua require("cmdhndlr").run()<CR>]])
-vim.keymap.set("x", "<Leader>Q", [[<Cmd>lua require("cmdhndlr").run()<CR>]])
+vim.keymap.set("n", "<Leader>Q", function()
+  require("cmdhndlr").run()
+end)
+vim.keymap.set("x", "<Leader>Q", function()
+  require("cmdhndlr").run()
+end)
 
 local function build_cmd(default_cmd, callback)
   local cmd
@@ -67,9 +71,13 @@ end)
 vim.keymap.set("n", "[exec]bm", function()
   require("cmdhndlr").build({ name = "make/make", runner_opts = { target = "" } })
 end)
-vim.keymap.set("n", "[exec]bL", [[<Cmd>lua require("cmdhndlr").build()<CR>]])
+vim.keymap.set("n", "[exec]bL", function()
+  require("cmdhndlr").build()
+end)
 
-vim.keymap.set("n", "<Leader>F", [[<Cmd>lua require("cmdhndlr").format()<CR>]])
+vim.keymap.set("n", "<Leader>F", function()
+  require("cmdhndlr").format()
+end)
 vim.api.nvim_create_autocmd({ "BufWritePost" }, {
   group = vim.api.nvim_create_augroup("notomo.cmdhndlr.format", {}),
   pattern = { "*" },
@@ -126,7 +134,9 @@ vim.api.nvim_create_autocmd({ "BufWritePost" }, {
   end,
 })
 
-vim.keymap.set("n", "[test]f", [[<Cmd>lua require("cmdhndlr").test({layout = {type = "tab"}})<CR>]])
+vim.keymap.set("n", "[test]f", function()
+  require("cmdhndlr").test({ layout = { type = "tab" } })
+end)
 vim.keymap.set("n", "[test]r", function()
   require("cmdhndlr").test({
     layout = { type = "tab" },
@@ -172,6 +182,8 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
   group = group,
   pattern = { "cmdhndlr" },
   callback = function()
-    vim.keymap.set("n", "[file]rl", [[<Cmd>lua require("cmdhndlr").retry()<CR>]], { buf = 0 })
+    vim.keymap.set("n", "[file]rl", function()
+      require("cmdhndlr").retry()
+    end, { buf = 0 })
   end,
 })

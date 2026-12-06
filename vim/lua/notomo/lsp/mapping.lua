@@ -152,7 +152,9 @@ function M.setup(opts)
     vim.cmd.lsp("restart")
   end, { silent = true, buf = 0 })
 
-  vim.keymap.set("n", "[exec]gn", [[<Cmd>lua vim.lsp.buf.rename()<CR>]], { silent = true, buf = 0 })
+  vim.keymap.set("n", "[exec]gn", function()
+    vim.lsp.buf.rename()
+  end, { silent = true, buf = 0 })
 
   vim.keymap.set({ "n", "x" }, "[keyword]c", [[:lua vim.lsp.buf.code_action()<CR>]], { silent = true, buf = 0 })
   vim.keymap.set({ "n", "x" }, "[keyword]a", function()
