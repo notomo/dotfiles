@@ -50,7 +50,8 @@ function M.preview(cwd)
       if not data then
         return
       end
-      local messages = vim.iter(vim.split(vim.trim(data), "\n", { plain = true }))
+      local messages = vim
+        .iter(vim.split(vim.trim(data), "\n", { plain = true }))
         :filter(function(line)
           local ok, log = pcall(vim.json.decode, line)
           return not (ok and type(log) == "table" and log.level == "INFO")
