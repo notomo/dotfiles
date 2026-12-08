@@ -27,6 +27,8 @@ local config = {
   launch_menu = {},
 
   set_environment_variables = {},
+  -- prevent overriding SSH_AUTH_SOCK so that ssh.exe uses 1Password agent pipe
+  mux_enable_ssh_agent = false,
 
   audible_bell = "Disabled",
 
