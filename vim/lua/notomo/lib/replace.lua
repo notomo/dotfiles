@@ -16,7 +16,7 @@ local function set_highlight(bufnr, start_pos, end_pos)
   vim.schedule(function()
     vim.api.nvim_create_autocmd("CursorMoved", {
       group = group,
-      buffer = bufnr,
+      buf = bufnr,
       once = true,
       callback = function()
         vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)

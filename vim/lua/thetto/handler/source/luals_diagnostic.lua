@@ -29,7 +29,7 @@ function M.collect(source_ctx)
         return vim
           .iter(diagnostics)
           :map(function(diagnostic)
-            local path = vim.uri_to_fname(uri)
+            local path = vim.uri.to_fname(uri)
             local relative_path = pathlib.to_relative(path, source_ctx.cwd)
             local row = diagnostic.range.start.line + 1
             local column = diagnostic.range.start.character

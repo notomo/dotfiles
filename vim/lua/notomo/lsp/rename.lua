@@ -61,8 +61,8 @@ local function collect_files(renames, filters)
     local new_path = normalize_path(rename.new_path)
     if matches_filters(old_path, new_path, filters) then
       table.insert(files, {
-        oldUri = vim.uri_from_fname(old_path),
-        newUri = vim.uri_from_fname(new_path),
+        oldUri = vim.uri.from_fname(old_path),
+        newUri = vim.uri.from_fname(new_path),
       })
     end
   end

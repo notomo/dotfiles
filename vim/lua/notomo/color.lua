@@ -154,20 +154,20 @@ vim.api.nvim_set_decoration_provider(ns, {
   on_win = function(_, _, bufnr)
     return decorators[bufnr] ~= nil
   end,
-  on_line = function(_, _, bufnr, row)
-    local index = 0
+  on_range = function(_, _, bufnr, begin_row, _, end_row, end_col)
     local max_row = vim.api.nvim_buf_line_count(bufnr) - 1
-    if max_row < row then
-      return true
-    end
-    for _ = 0, 100, 1 do
-      local s, e = regex:match_line(bufnr, row, index)
-      if not s then
-        return true
+    local last_row = math.min(end_col == 0 and end_row - 1 or end_row, max_row)
+    local decorator = decorators[bufnr]
+    for row = begin_row, last_row do
+      local index = 0
+      for _ = 0, 100, 1 do
+        local s, e = regex:match_line(bufnr, row, index)
+        if not s then
+          break
+        end
+        decorator:highlight("Todo", row, index + s, index + e)
+        index = index + e
       end
-      local decorator = decorators[bufnr]
-      decorator:highlight("Todo", row, index + s, index + e)
-      index = index + e
     end
     return true
   end,
