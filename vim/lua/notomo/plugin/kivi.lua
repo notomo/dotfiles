@@ -13,6 +13,7 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
     vim.keymap.set("n", "j", [[line('.') == line('$') ? 'gg' : 'j']], { silent = true, buf = 0, expr = true })
     vim.keymap.set("n", "k", [[line('.') == 1 ? 'G' : 'k']], { silent = true, buf = 0, expr = true })
     vim.keymap.set("n", "h", execute("parent"), { buf = 0 })
+    vim.keymap.set("n", "P", execute("preview"), { buf = 0 })
     vim.keymap.set("n", "l", execute("child"), { buf = 0 })
     vim.keymap.set("n", "q", [[<Cmd>quit<CR>]], { buf = 0, nowait = true })
     vim.keymap.set("n", "t<Space>", function()
