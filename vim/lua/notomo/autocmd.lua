@@ -54,11 +54,17 @@ vim.api.nvim_create_autocmd({ "TermClose" }, {
   pattern = { "*" },
   callback = function(args)
     local bufnr = args.buf
+    if vim.bo[bufnr].filetype ~= "" then
+      return
+    end
+
     vim.keymap.set("t", "<CR>", function()
       local cwd = vim.fn.getcwd()
       vim.cmd.enew()
       vim.fn.chdir(cwd, "window")
-      vim.api.nvim_buf_delete(bufnr, { force = true })
+      if vim.api.nvim_buf_is_valid(bufnr) then
+        vim.api.nvim_buf_delete(bufnr, { force = true })
+      end
     end, { buf = bufnr })
   end,
 })
