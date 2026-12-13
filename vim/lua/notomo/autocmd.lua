@@ -49,6 +49,20 @@ vim.api.nvim_create_autocmd({
   end,
 })
 
+vim.api.nvim_create_autocmd({ "TermClose" }, {
+  group = group,
+  pattern = { "*" },
+  callback = function(args)
+    local bufnr = args.buf
+    vim.keymap.set("t", "<CR>", function()
+      local cwd = vim.fn.getcwd()
+      vim.cmd.enew()
+      vim.fn.chdir(cwd, "window")
+      vim.api.nvim_buf_delete(bufnr, { force = true })
+    end, { buf = bufnr })
+  end,
+})
+
 vim.api.nvim_create_autocmd({ "VimEnter" }, {
   group = group,
   pattern = { "*" },
