@@ -669,39 +669,39 @@ version = "nightly"
 backend = "github:neovim/neovim"
 
 [tools."github:neovim/neovim"."platforms.linux-arm64"]
-checksum = "sha256:6fee9a0567acf9d8056b5e4796783172064d5f51d723ffe324e4d1408c0fe5b7"
+checksum = "sha256:2765567028fe9096b68ffe2b1d75398fd06a4a184d75dfc6499e266b1abf3bcf"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255932"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888833926"
 
 [tools."github:neovim/neovim"."platforms.linux-arm64-musl"]
-checksum = "sha256:6fee9a0567acf9d8056b5e4796783172064d5f51d723ffe324e4d1408c0fe5b7"
+checksum = "sha256:2765567028fe9096b68ffe2b1d75398fd06a4a184d75dfc6499e266b1abf3bcf"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255932"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888833926"
 
 [tools."github:neovim/neovim"."platforms.linux-x64"]
-checksum = "sha256:7e7e5323c3ad45dd9153bd4a0e8f97829808fe5a23f9aea4e07c222ad9a7afac"
+checksum = "sha256:88f04a99461066a76f9aea2c2dd65b2147bd5982a3b667670deb18729a8bcf4a"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255937"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888833930"
 
 [tools."github:neovim/neovim"."platforms.linux-x64-musl"]
-checksum = "sha256:7e7e5323c3ad45dd9153bd4a0e8f97829808fe5a23f9aea4e07c222ad9a7afac"
+checksum = "sha256:88f04a99461066a76f9aea2c2dd65b2147bd5982a3b667670deb18729a8bcf4a"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255937"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888833930"
 
 [tools."github:neovim/neovim"."platforms.macos-arm64"]
-checksum = "sha256:3721b3c26a193b55c544e3c379124f27425d15aa4015b79871a178f1dc604e47"
+checksum = "sha256:ba27dc59f5ed07185c32e47b32ae3d9214877d1ebe82060b011c4e949bb38236"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255935"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888833923"
 
 [tools."github:neovim/neovim"."platforms.macos-x64"]
-checksum = "sha256:3fb8839be5ba1fb46ec94463f8d88df09b1fa6d9d487bedcc9f9f818649773c4"
+checksum = "sha256:ae296a40cb900b6f96a6115d0fc3f417abd6fd8dcc2817d863d54c792e7403af"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255936"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888833925"
 
 [tools."github:neovim/neovim"."platforms.windows-x64"]
-checksum = "sha256:525d4e5f9ed880125a7b360fe0a10ef43794eda2351ee634d3c1ed6a146a17b5"
+checksum = "sha256:6821ee8d618f4f0e46854c314a055ce8668f9d466ef7d38f170904f1a6f0ff33"
 url = "https://github.com/neovim/neovim/releases/download/nightly/nvim-win64.zip"
-url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/811255980"
+url_api = "https://api.github.com/repos/neovim/neovim/releases/assets/888834010"
 
 [[tools."github:universal-ctags/ctags-nightly-build"]]
 version = "2026.05.14+173707379ee89beaea30896652bd23931cb2f08d"
