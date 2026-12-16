@@ -420,12 +420,38 @@ vim.keymap.set("n", "[finder]T", function()
     cwd = require("thetto.util.cwd").project(),
   }))
 end)
+--- @return {cwd:string,envs:string[]}?
+local parse_claude_terminal = function(bufnr)
+  local name = vim.api.nvim_buf_get_name(bufnr)
+  local cwd, cmd = name:match("^term://(.-)//%d+:(.*)$")
+  if not cwd then
+    return nil
+  end
+  local args = vim.split(vim.trim(cmd), "%s+")
+  local envs = vim.list_slice(args, 1, #args - 1)
+  local all_env = vim.iter(envs):all(function(arg)
+    return arg:match("^[%a_][%w_]*=") ~= nil
+  end)
+  local program = args[#args]
+  if not all_env or not (program == "claude" or program:match("/claude$")) then
+    return nil
+  end
+  return {
+    cwd = vim.fs.normalize(cwd),
+    envs = envs,
+  }
+end
+--- @return string?
+local claude_terminal_cwd = function(bufnr)
+  local parsed = parse_claude_terminal(bufnr)
+  return parsed and parsed.cwd
+end
 vim.keymap.set("n", "[term]n", function()
   require("thetto.util.source").start_by_name("vim/terminal", {
     modify_pipeline = require("thetto.util.pipeline").append({
       require("thetto.util.sorter").field_by_name("bufnr", true),
       require("thetto.util.filter").item(function(item)
-        if item.value:match("/claude$") then
+        if claude_terminal_cwd(item.bufnr) then
           return false
         end
         return vim.bo[item.bufnr].filetype ~= "cmdhndlr"
@@ -440,16 +466,6 @@ vim.keymap.set("n", "[term]n", function()
     consumer_factory = require("thetto.util.consumer").immediate({ action_name = "tab_drop" }),
   })
 end)
---- @return string?
-local claude_terminal_cwd = function(bufnr)
-  local name = vim.api.nvim_buf_get_name(bufnr)
-  local path = name:match("^term://(.*)") or ""
-  if not path:match("[:/]claude$") then
-    return nil
-  end
-  local cwd = vim.split(path, "//", { plain = true })[1]
-  return vim.fs.normalize(cwd)
-end
 vim.keymap.set("n", "[term]N", function()
   local current = vim.api.nvim_get_current_buf()
   local current_cwd = claude_terminal_cwd(current)
@@ -527,14 +543,16 @@ end)
 
 vim.keymap.set("n", "[term]R", function()
   local bufnr = vim.api.nvim_get_current_buf()
-  local cwd = claude_terminal_cwd(bufnr)
-  if not cwd then
+  local parsed = parse_claude_terminal(bufnr)
+  if not parsed then
     return
   end
 
   vim.cmd.enew()
-  vim.fn.jobstart({ "claude" }, {
-    cwd = cwd,
+  local cmd = #parsed.envs > 0 and table.concat(vim.list_extend(vim.list_slice(parsed.envs), { "claude" }), " ")
+    or { "claude" }
+  vim.fn.jobstart(cmd, {
+    cwd = parsed.cwd,
     term = true,
   })
   vim.api.nvim_buf_delete(bufnr, { force = true })
