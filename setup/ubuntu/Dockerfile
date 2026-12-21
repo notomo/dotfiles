@@ -29,6 +29,13 @@ RUN <<EOF
   apt install -y nkf
   apt install -y tree
   apt install -y tmpreaper
+  apt install -y unzip
+  apt install -y bubblewrap socat
+  apt install -y sox libsox-fmt-pulse
+  apt install -y z3
+  wget -q -O /tmp/google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+  apt install -y /tmp/google-chrome.deb
+  rm /tmp/google-chrome.deb
   chsh -s $(which zsh) $USERNAME
 EOF
 
@@ -63,6 +70,9 @@ RUN <<EOF
   bash /_setup/git/setup.sh
   git config --global core.sshCommand "ssh.exe"
   git config --global user.name "${USERNAME}"
+
+  curl -fsSL https://claude.ai/install.sh | bash
+  curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
 EOF
 
 RUN <<EOF
