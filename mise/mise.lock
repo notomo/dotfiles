@@ -790,10 +790,6 @@ backend = "go:golang.org/x/tools/cmd/goimports"
 version = "0.22.0"
 backend = "go:golang.org/x/tools/gopls"
 
-[[tools.lua]]
-version = "5.1"
-backend = "asdf:lua"
-
 [[tools.node]]
 version = "26.13.1"
 backend = "core:node"

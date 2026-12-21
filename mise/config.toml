@@ -36,7 +36,6 @@ gh = "latest"
 "npm:tree-sitter-cli" = "latest"
 "npm:@playwright/cli" = "latest"
 
-lua = "5.1"
 "aqua:LuaLS/lua-language-server" = "latest"
 "github:JohnnyMorganz/StyLua" = "latest"
 
