@@ -72,7 +72,8 @@ RUN <<EOF
   git config --global user.name "${USERNAME}"
 
   curl -fsSL https://claude.ai/install.sh | bash
-  curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+  # PATH set in advance makes the installer skip appending it to ~/.zshrc
+  curl -fsSL https://cli.moonbitlang.com/install/unix.sh | PATH="$HOME/.moon/bin:$PATH" bash
 EOF
 
 RUN <<EOF
