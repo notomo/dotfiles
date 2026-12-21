@@ -21,6 +21,8 @@ ln -sf "$DOTFILES_DIR/tool/.procs.toml" "$HOME/.procs.toml"
 mkdir -p "$HOME/.config/wezterm"
 ln -sf "$DOTFILES_DIR/tool/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
 if command -v gcp &>/dev/null; then CP=gcp; else CP=cp; fi
+# copy instead of symlink: npm writes auth tokens into ~/.npmrc
+"$CP" --update=none "$DOTFILES_DIR/tool/.npmrc" "$HOME/.npmrc"
 "$CP" --update=none "$DOTFILES_DIR/vim/lua/notomo/local/local.lua.sample" "$DOTFILES_DIR/vim/lua/notomo/local/local.lua"
 mkdir -p "$HOME/.config/karabiner"
 "$CP" --update=none "$DOTFILES_DIR/setup/mac/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
