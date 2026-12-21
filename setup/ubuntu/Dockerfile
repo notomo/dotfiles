@@ -43,6 +43,7 @@ ENV USER=$USERNAME \
     PATH="/home/$USERNAME/.local/bin:$PATH"
 
 COPY --chown=$USERNAME:$USERNAME thetto.nvim /home/$USERNAME/.local/share/nvim/thetto.nvim
+COPY --chown=$USERNAME:$USERNAME .mytodo /home/$USERNAME/.local/.mytodo
 COPY --chown=$USERNAME:$USERNAME mise/config.toml /home/$USERNAME/.config/mise/config.toml
 COPY --chown=$USERNAME:$USERNAME gh /home/$USERNAME/.config/gh
 COPY --chown=$USERNAME:$USERNAME .bash_profile /home/$USERNAME/.local/.bash_profile
