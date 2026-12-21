@@ -874,43 +874,6 @@ backend = "npm:vscode-langservers-extracted"
 version = "1.23.0"
 backend = "npm:yaml-language-server"
 
-[[tools.opam]]
-version = "2.5.1"
-backend = "github:ocaml/opam"
-
-[tools.opam.options]
-asset_pattern = "opam-*-{{ gnu_arch }}-{{ os }}"
-
-[tools.opam."platforms.linux-arm64"]
-checksum = "sha256:fab63e2a594afeb0acc2cbc3f796d365a0ee1d55447d1dd4104f2ea2dbd9a0d3"
-url = "https://github.com/ocaml/opam/releases/download/2.5.1/opam-2.5.1-arm64-linux"
-url_api = "https://api.github.com/repos/ocaml/opam/releases/assets/397678467"
-
-[tools.opam."platforms.linux-arm64-musl"]
-checksum = "sha256:fab63e2a594afeb0acc2cbc3f796d365a0ee1d55447d1dd4104f2ea2dbd9a0d3"
-url = "https://github.com/ocaml/opam/releases/download/2.5.1/opam-2.5.1-arm64-linux"
-url_api = "https://api.github.com/repos/ocaml/opam/releases/assets/397678467"
-
-[tools.opam."platforms.linux-x64"]
-checksum = "sha256:33705e328d9f740026ce182079e2457639791bcf04a0e4bafbdb2024dd4d6092"
-url = "https://github.com/ocaml/opam/releases/download/2.5.1/opam-2.5.1-x86_64-linux"
-url_api = "https://api.github.com/repos/ocaml/opam/releases/assets/397678421"
-
-[tools.opam."platforms.linux-x64-musl"]
-checksum = "sha256:33705e328d9f740026ce182079e2457639791bcf04a0e4bafbdb2024dd4d6092"
-url = "https://github.com/ocaml/opam/releases/download/2.5.1/opam-2.5.1-x86_64-linux"
-url_api = "https://api.github.com/repos/ocaml/opam/releases/assets/397678421"
-
-[tools.opam."platforms.macos-arm64"]
-checksum = "sha256:4fe7d4adb9a3ac5258386a9760c48b82c7c1581d2a7b7adf9c971e7580c7687f"
-url = "https://github.com/ocaml/opam/releases/download/2.5.1/opam-2.5.1-arm64-macos"
-url_api = "https://api.github.com/repos/ocaml/opam/releases/assets/397678543"
-
-[tools.opam."platforms.macos-x64"]
-checksum = "sha256:0363738c56be3deaa127e4392ad07168a6cbb6393bce8142d793adb972e79c55"
-url = "https://github.com/ocaml/opam/releases/download/2.5.1/opam-2.5.1-x86_64-macos"
-url_api = "https://api.github.com/repos/ocaml/opam/releases/assets/397678528"
-
 [[tools.python]]
 version = "3.14.5"
 backend = "core:python"

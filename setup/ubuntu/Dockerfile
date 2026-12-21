@@ -70,8 +70,7 @@ RUN <<EOF
   # so drop the neovim entries and lock them again
   perl -0pi -e 's/\[\[tools\."github:neovim\/neovim"\]\].*?(?=\n\[\[tools\.(?!"github:neovim)|\z)//s' "$(readlink -f ~/.config/mise/mise.lock)"
   GITHUB_TOKEN=$(echo $GITHUB_TOKEN) mise lock --global github:neovim/neovim
-  # generate mode fails to lock tools without assets for every platform (e.g. opam on windows)
-  GITHUB_TOKEN=$(echo $GITHUB_TOKEN) MISE_LOCKFILE_MODE=merge mise install \
+  GITHUB_TOKEN=$(echo $GITHUB_TOKEN) mise install \
     node \
     go \
     github:universal-ctags/ctags-nightly-build \
