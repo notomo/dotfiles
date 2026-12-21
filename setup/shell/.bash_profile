@@ -11,6 +11,9 @@ fi
 
 export PATH=$HOME/.local/nvim/bin:$PATH
 export PATH=$HOME/.local/bin:$PATH
+if [ -d "$HOME/.moon/bin" ]; then
+    export PATH=$HOME/.moon/bin:$PATH
+fi
 export PATH=$PATH:$HOME/bin
 
 osrelease=/proc/sys/kernel/osrelease
