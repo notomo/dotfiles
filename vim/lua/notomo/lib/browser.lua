@@ -7,7 +7,7 @@ function M.open(url)
   end
   require("notomo.lib.message").info("Opening: " .. url)
   vim.ui.open(url, {
-    cmd = vim.fn.has("wsl") == 1 and { "wslview" } or nil,
+    cmd = vim.fn.has("wsl") == 1 and { vim.fs.joinpath(vim.env.DOTFILES, "tool/winopen") } or nil,
   })
 end
 

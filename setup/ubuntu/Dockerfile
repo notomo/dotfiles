@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG USERNAME=notomo
 ARG PASS=notomo
@@ -47,7 +47,6 @@ COPY --chown=$USERNAME:$USERNAME mise/config.toml /home/$USERNAME/.config/mise/c
 COPY --chown=$USERNAME:$USERNAME gh /home/$USERNAME/.config/gh
 COPY --chown=$USERNAME:$USERNAME .bash_profile /home/$USERNAME/.local/.bash_profile
 COPY --chown=$USERNAME:$USERNAME .bashrc /home/$USERNAME/.local/.bashrc
-COPY --chown=$USERNAME:$USERNAME wslu.sh /_setup/wslu.sh
 COPY --chown=$USERNAME:$USERNAME workspace.sh /_setup/workspace.sh
 COPY --chown=$USERNAME:$USERNAME shell /_setup/shell
 COPY --chown=$USERNAME:$USERNAME git /_setup/git
@@ -55,7 +54,6 @@ COPY --chown=$USERNAME:$USERNAME git /_setup/git
 RUN <<EOF
   curl https://mise.run | sh
 
-  bash /_setup/wslu.sh
   bash /_setup/workspace.sh
 
   rm ~/.bashrc
@@ -68,10 +66,15 @@ EOF
 
 RUN <<EOF
   eval "$(cat /home/$USERNAME/.local/.bash_profile)"
-  GITHUB_TOKEN=$(echo $GITHUB_TOKEN) mise install \
+  # nightly assets are re-uploaded under the same version, and mise lock keeps existing checksums,
+  # so drop the neovim entries and lock them again
+  perl -0pi -e 's/\[\[tools\."github:neovim\/neovim"\]\].*?(?=\n\[\[tools\.(?!"github:neovim)|\z)//s' "$(readlink -f ~/.config/mise/mise.lock)"
+  GITHUB_TOKEN=$(echo $GITHUB_TOKEN) mise lock --global github:neovim/neovim
+  # generate mode fails to lock tools without assets for every platform (e.g. opam on windows)
+  GITHUB_TOKEN=$(echo $GITHUB_TOKEN) MISE_LOCKFILE_MODE=merge mise install \
     node \
     go \
-    github:universal-ctags/ctags \
+    github:universal-ctags/ctags-nightly-build \
     github:neovim/neovim \
     gh \
     github:dalance/procs \

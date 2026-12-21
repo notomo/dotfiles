@@ -1,7 +1,7 @@
 # on wsl
 set -exu
 
-host_home=`wslpath "$(wslvar -s USERPROFILE)"`
+host_home=$(wslpath "$(/mnt/c/Windows/System32/cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")
 
 cd ~/app
 rm -f nvim-win64.zip

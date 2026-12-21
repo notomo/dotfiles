@@ -1,0 +1,16 @@
+#!/bin/sh
+# Open URLs or files with the default Windows application from WSL.
+# rundll32 keeps query strings and fragments, unlike explorer.exe.
+set -eu
+
+if [ $# -eq 0 ]; then
+  echo "usage: winopen URL|PATH..." >&2
+  exit 1
+fi
+
+for target in "$@"; do
+  if [ -e "$target" ]; then
+    target=$(wslpath -w "$target")
+  fi
+  /mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler "$target"
+done

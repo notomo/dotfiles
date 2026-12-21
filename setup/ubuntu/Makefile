@@ -25,13 +25,11 @@ $(DEP_DIR)/.bash_profile: $(DEP_DIR)
 $(DEP_DIR)/.bashrc: $(DEP_DIR)
 	cp -rf ~/.local/.bashrc $@
 
-$(DEP_DIR)/wslu.sh: $(DEP_DIR)
-	cp -rf wslu.sh $@
 $(DEP_DIR)/workspace.sh: $(DEP_DIR)
 	cp -rf ./../workspace.sh $@
 
 BUILD_EXTRA_ARG:=
-build: $(DEP_DIR)/thetto.nvim $(DEP_DIR)/mise $(DEP_DIR)/shell $(DEP_DIR)/git $(DEP_DIR)/gh $(DEP_DIR)/.bash_profile $(DEP_DIR)/.bashrc $(DEP_DIR)/wslu.sh $(DEP_DIR)/workspace.sh
+build: $(DEP_DIR)/thetto.nvim $(DEP_DIR)/mise $(DEP_DIR)/shell $(DEP_DIR)/git $(DEP_DIR)/gh $(DEP_DIR)/.bash_profile $(DEP_DIR)/.bashrc $(DEP_DIR)/workspace.sh
 	DOCKER_BUILDKIT=1 docker build --progress=plain -f ./Dockerfile -t ${IMAGE_NAME} ${DEP_DIR} ${BUILD_EXTRA_ARG}
 
 check: BUILD_EXTRA_ARG=--check

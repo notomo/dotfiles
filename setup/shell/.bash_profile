@@ -19,10 +19,7 @@ if [[ -f ${osrelease} && "$(< ${osrelease})" == *microsoft* ]]; then
     export WSL_HOST=$(tail -1 /etc/resolv.conf | cut -d' ' -f2)
     export DISPLAY=$WSL_HOST:0
 
-    export WSLVIEW_DEFAULT_ENGINE=powershell
-    export PATH=$HOME/.local/wslu/bin:$PATH
-
-    export BROWSER=wslview
+    export BROWSER="${DOTFILES}/tool/winopen"
     ulimit -c unlimited
 fi
 
