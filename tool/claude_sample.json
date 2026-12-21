@@ -3,6 +3,13 @@
   "env": {
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
   },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": false,
+    "lua-lsp@claude-plugins-official": false
+  },
+  "language": "Japanese",
+  "awaySummaryEnabled": false,
+  "tui": "default",
   "permissions": {
     "allow": [],
     "deny": [],
