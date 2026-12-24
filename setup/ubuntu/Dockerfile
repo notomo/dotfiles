@@ -91,7 +91,7 @@ RUN <<EOF
     github:dalance/procs \
     npm:@aikidosec/safe-chain \
     npm:fixjson \
-    npm:tree-sitter-cli \
+    aqua:tree-sitter/tree-sitter \
     aqua:LuaLS/lua-language-server \
     npm:typescript-language-server \
     npm:@vtsls/language-server \

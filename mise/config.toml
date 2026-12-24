@@ -33,7 +33,7 @@ gh = "latest"
 "npm:@tailwindcss/language-server" = "latest"
 "npm:@vtsls/language-server" = "latest"
 "npm:@github/copilot-language-server" = "latest"
-"npm:tree-sitter-cli" = "latest"
+"aqua:tree-sitter/tree-sitter" = "latest"
 "npm:@playwright/cli" = "latest"
 
 "aqua:LuaLS/lua-language-server" = "latest"
