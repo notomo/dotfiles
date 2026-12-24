@@ -409,6 +409,7 @@ register_source("file/bookmark", function()
         "~/.local/share/mise/installs/*",
         "~/.bash_profile",
         "~/workspace/*",
+        "~/workspace/my/*",
         vim.fn.stdpath("cache") .. "/*",
         vim.fn.stdpath("config") .. "/*",
         vim.fn.stdpath("data") .. "/*",
